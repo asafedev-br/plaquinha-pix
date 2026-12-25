@@ -1,0 +1,17 @@
+{
+  "name": "plaquinha-pix",
+  "version": "1.0.0",
+  "description": "Gera QR Code e Pix copia e cola e monta uma plaquinha de balcão, só no navegador.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^3.2.7",
+    "jsqr": "^1.4.0",
+    "vitest": "^3.2.7"
+  }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plaquinha Pix: QR Code pronto para o balcão</title>
+<meta name="description" content="Digite a chave Pix e baixe ou imprima uma plaquinha com QR Code e copia e cola. Grátis, sem cadastro, tudo no navegador.">
+<meta name="theme-color" content="#a50f17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd21f'/%3E%3Cpath d='M6 6h8v8H6zM18 6h8v8h-8zM6 18h8v8H6zM20 20h5v5h-5z' fill='%23161313'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section class="painel">
+<h1>Plaquinha Pix</h1>
+<p class="linha">Digite a chave, imprima e ponha no balcão.</p>
+<form id="form" autocomplete="off" novalidate>
+<div class="par">
+<div class="campo"><label for="tipo">Tipo de chave</label>
+<select id="tipo" name="tipo"><option value="tel">Celular</option><option value="doc">CPF ou CNPJ</option><option value="email">E-mail</option><option value="rand">Chave aleatória</option></select></div>
+<div class="campo"><label for="chave">Chave Pix</label>
+<input id="chave" name="chave" aria-describedby="dica-chave erro-chave"></div>
+</div>
+<p class="dica" id="dica-chave"></p>
+<p class="erro" id="erro-chave" role="alert"></p>
+<div class="campo"><label for="nome">Nome de quem recebe</label>
+<input id="nome" name="nome" maxlength="25" placeholder="Lanches da Praça" aria-describedby="erro-nome">
+<p class="erro" id="erro-nome" role="alert"></p></div>
+<div class="par">
+<div class="campo"><label for="cidade">Cidade</label>
+<input id="cidade" name="cidade" maxlength="15" placeholder="João Pessoa" aria-describedby="erro-cidade">
+<p class="erro" id="erro-cidade" role="alert"></p></div>
+<div class="campo"><label for="valor">Valor em reais (opcional)</label>
+<input id="valor" name="valor" inputmode="decimal" placeholder="Livre" aria-describedby="erro-valor">
+<p class="erro" id="erro-valor" role="alert"></p></div>
+</div>
+<fieldset><legend>Estilo da placa</legend><div class="opcoes">
+<label class="cartaz"><input type="radio" name="estilo" value="cartaz" checked><span>Cartaz</span></label>
+<label class="balcao"><input type="radio" name="estilo" value="balcao"><span>Balcão</span></label>
+<label class="noite"><input type="radio" name="estilo" value="noite"><span>Noite</span></label>
+</div></fieldset>
+<fieldset><legend>Na impressão</legend><div class="opcoes">
+<label><input type="radio" name="folha" value="1" checked><span>1 grande por folha</span></label>
+<label><input type="radio" name="folha" value="4"><span>4 para as mesas</span></label>
+</div></fieldset>
+<p id="status" role="status"></p>
+<div class="acoes">
+<button type="button" id="imprimir" class="principal">Imprimir</button>
+<button type="button" id="baixar">Baixar PNG</button>
+<button type="button" id="copiar">Copiar código</button>
+</div>
+<div class="campo"><label for="codigo">Pix copia e cola</label>
+<textarea id="codigo" rows="3" readonly></textarea></div>
+<p class="nota">Antes de imprimir, leia o QR no app do seu banco e confira o nome do recebedor.</p>
+<p class="nota">Nada é enviado a servidor. Seus dados ficam guardados só neste aparelho. <button type="button" id="limpar" class="texto">Apagar meus dados</button></p>
+</form>
+<footer>Código aberto (MIT) em <a href="https://github.com/asafedev-br/plaquinha-pix">github.com/asafedev-br/plaquinha-pix</a></footer>
+</section>
+<section class="palco" aria-label="Prévia">
+<div class="suporte">
+<canvas id="placa" width="900" height="1200" role="img" aria-label="Prévia da plaquinha com o QR Code do Pix"></canvas>
+</div>
+</section>
+</main>
+<div id="impressao" aria-hidden="true"></div>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
